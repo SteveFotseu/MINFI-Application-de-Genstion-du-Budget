@@ -12,6 +12,7 @@
 //   - Actions : Modifier · Soumettre · Supprimer
 // ============================================================
 
+import { BandeauFactice } from '@/components/gbe/Factice';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -90,7 +91,7 @@ export default function ImputationDetailPage() {
   useEffect(() => {
     if (!getAccessToken()) { router.replace(APP_ROUTES.LOGIN); return; }
     const ctx = getUserContext();
-    const aff = ctx?.affectations?.find(a => a.actif) ?? ctx?.affectations?.[0];
+    const aff = ctx?.mandats?.find(a => a.actif) ?? ctx?.mandats?.[0];
     if (!aff?.roleSysteme?.startsWith('ORDONNATEUR')) {
       router.replace(APP_ROUTES.DASHBOARD);
     }
@@ -280,6 +281,7 @@ export default function ImputationDetailPage() {
         </div>
 
         <main style={{ flex: 1, padding: '28px 32px 60px', overflowY: 'auto' }}>
+          <BandeauFactice>les imputations, les programmes et la nomenclature de cette page ne viennent pas du back-end. Elles sont enregistrées uniquement dans ce navigateur.</BandeauFactice>
 
           {/* Bannière statut */}
           <div style={{ padding: '14px 18px', borderRadius: 12, background: cfg.bg, border: `1px solid ${cfg.border}`, marginBottom: 24, display: 'flex', alignItems: 'flex-start', gap: 12 }}>

@@ -12,7 +12,7 @@ import Link          from 'next/link';
 import { useRouter } from 'next/navigation';
 import AuthLayout    from '@/components/auth/AuthLayout';
 import Button        from '@/components/ui/Button';
-import { verifyTwoFactor, saveAccessToken, saveUserContext } from '@/lib/authService';
+import { verifyTwoFactor, saveAccessToken, saveRefreshToken, saveUserContext } from '@/lib/authService';
 import { APP_ROUTES, TWO_FACTOR_CODE_LENGTH, ROLE_ROUTES } from '@/constants/auth';
 
 const IconAlert = () => (
@@ -89,6 +89,7 @@ export default function TwoFactorPage() {
 
       if (response.accessToken) {
         saveAccessToken(response.accessToken);
+        saveRefreshToken(response.refreshToken);
 
         // ✅ Le back-end retourne "userContext" (pas "user")
         const uc = response.userContext;

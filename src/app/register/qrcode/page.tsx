@@ -12,7 +12,7 @@ import { useRouter } from 'next/navigation';
 import Image         from 'next/image';
 import Link          from 'next/link';
 import Button        from '@/components/ui/Button';
-import { setupMfa, saveAccessToken, saveUserContext } from '@/lib/authService';
+import { setupMfa, saveAccessToken, saveRefreshToken, saveUserContext } from '@/lib/authService';
 import { APP_ROUTES, ROLE_ROUTES, TWO_FACTOR_CODE_LENGTH } from '@/constants/auth';
 
 const IconAlert = () => (
@@ -86,6 +86,7 @@ export default function QrCodePage() {
 
       if (response.accessToken) {
         saveAccessToken(response.accessToken);
+        saveRefreshToken(response.refreshToken);
 
         // ✅ Le back-end retourne "userContext" (pas "user")
         const uc = response.userContext;

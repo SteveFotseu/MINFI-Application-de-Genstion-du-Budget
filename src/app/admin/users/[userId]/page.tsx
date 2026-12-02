@@ -388,9 +388,18 @@ export default function AdminUserDetailPage() {
                       <span style={{ width: 4, height: 18, background: '#C9A227', borderRadius: 2 }} />
                       Mandats & Affectations
                     </h3>
-                    <span style={{ fontSize: '.7rem', padding: '2px 10px', borderRadius: 999, background: '#F0F4F8', color: '#0D2B55', fontWeight: 600 }}>
-                      {user.mandats.length} mandat{user.mandats.length > 1 ? 's' : ''}
-                    </span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <span style={{ fontSize: '.7rem', padding: '2px 10px', borderRadius: 999, background: '#F0F4F8', color: '#0D2B55', fontWeight: 600 }}>
+                        {user.mandats.length} mandat{user.mandats.length > 1 ? 's' : ''}
+                      </span>
+                      {user.role !== 'FOURNISSEUR' && (
+                        <Link href={APP_ROUTES.ADMIN_USER_MANDATS(user.id)} style={{ textDecoration: 'none' }}>
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 8, background: '#0D2B55', color: '#fff', fontSize: '.76rem', fontWeight: 600 }}>
+                            Gérer les mandats
+                          </span>
+                        </Link>
+                      )}
+                    </div>
                   </div>
 
                   {user.mandats.length === 0 ? (

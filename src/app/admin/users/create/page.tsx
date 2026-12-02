@@ -33,6 +33,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   'ACCOUNT_ALREADY_DEACTIVATED':            'Ce compte est déjà désactivé.',
   'AFFECTATION_ALREADY_EXISTS':             'Cette affectation existe déjà pour cet agent.',
   'USER_NOT_FOUND':                         'Agent introuvable.',
+  'ROLE_EXTERNE_SANS_MANDAT':               'Un fournisseur ne peut pas avoir de section ni de programme : créez son compte depuis l\'écran « Fournisseurs ».',
 };
 
 const ERROR_FIELD_MAP: Record<string, string> = {
@@ -568,10 +569,16 @@ export default function CreateUserPage() {
                       <select style={selectStyle(!!errors.roleSysteme)} value={form.roleSysteme}
                         onChange={e => setField('roleSysteme')(e.target.value)}>
                         <option value="">— Sélectionner un rôle —</option>
-                        {roles.map(r => (
+                        {/* Le rôle FOURNISSEUR (externe, sans périmètre budgétaire) se crée depuis l'écran Fournisseurs */}
+                        {roles.filter(r => r.code !== 'FOURNISSEUR').map(r => (
                           <option key={r.code} value={r.code}>{r.libelle}</option>
                         ))}
                       </select>
+                      <p style={{ fontSize: '.72rem', color: '#8E9BAA', marginTop: 6 }}>
+                        Pour un fournisseur, utilisez l&apos;écran{' '}
+                        <Link href={APP_ROUTES.ADMIN_FOURNISSEUR_CREATE} style={{ color: '#0D2B55', fontWeight: 600 }}>Fournisseurs › Nouveau fournisseur</Link>
+                        {' '}(entreprise, RIB et compte d&apos;accès en une fois).
+                      </p>
                       {selectedRole && (
                         <div style={{ marginTop: 8, padding: '10px 12px', background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: 8 }}>
                           <p style={{ fontSize: '.72rem', fontWeight: 600, color: '#1D4ED8', marginBottom: 6 }}>Permissions de ce rôle :</p>
@@ -588,7 +595,7 @@ export default function CreateUserPage() {
                       <select style={selectStyle(!!errors.sectionId)} value={form.sectionId}
                         onChange={e => handleSectionChange(e.target.value)}>
                         <option value="">— Sélectionner une section —</option>
-                        {sections.map(s => <option key={s.id} value={s.id}>{s.sigle} — {s.libelleFr}</option>)}
+                        {sections.map(s => <option key={s.id} value={s.id}>{s.sigle} - {s.libelleFr}</option>)}
                       </select>
                     </Field>
 

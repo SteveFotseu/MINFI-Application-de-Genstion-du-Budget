@@ -12,6 +12,7 @@
 //   - Le JWT doit être validé côté back-end pour les vraies routes
 // ============================================================
 
+import { BandeauFactice } from '@/components/gbe/Factice';
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image         from 'next/image';
@@ -203,6 +204,7 @@ export default function DashboardPage() {
           CONTENU PRINCIPAL
           ══════════════════════════════════════ */}
       <main style={{ maxWidth: 1100, margin: '0 auto', padding: '40px 24px' }}>
+        <BandeauFactice>cette page d&apos;accueil est simulée, ses modules ne sont pas reliés au back-end.</BandeauFactice>
 
         {/* Bannière de bienvenue */}
         <div style={{

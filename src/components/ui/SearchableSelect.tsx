@@ -8,6 +8,10 @@
 'use client';
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
+
+/** Hauteur maximale du menu (recherche + liste), pour décider s'il s'ouvre vers le haut. */
+const HAUTEUR_MENU = 290;
 
 export interface SelectOption {
   id:    string;
@@ -49,20 +53,45 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({
 }) => {
   const [isOpen,  setIsOpen]  = useState(false);
   const [search,  setSearch]  = useState('');
-  const [dropPos, setDropPos] = useState({ top: 0, left: 0, width: 0 });
+  const [dropPos, setDropPos] = useState<{ top?: number; bottom?: number; left: number; width: number }>({ top: 0, left: 0, width: 0 });
   const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef   = useRef<HTMLButtonElement>(null);
+  const dropRef      = useRef<HTMLDivElement>(null);
   const searchRef    = useRef<HTMLInputElement>(null);
+
+  // Position du menu en coordonnées de l'écran (position:fixed) :
+  // pas de window.scrollY, sinon le menu sort de l'écran quand la page défile.
+  const placerMenu = useCallback(() => {
+    const el = triggerRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const versLeHaut = window.innerHeight - r.bottom < HAUTEUR_MENU && r.top > window.innerHeight - r.bottom;
+    setDropPos(versLeHaut
+      ? { bottom: window.innerHeight - r.top + 4, left: r.left, width: r.width }
+      : { top: r.bottom + 4, left: r.left, width: r.width });
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setIsOpen(false);
-        setSearch('');
-      }
+      const t = e.target as Node;
+      if (containerRef.current?.contains(t) || dropRef.current?.contains(t)) return;
+      setIsOpen(false);
+      setSearch('');
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  // Le menu suit le champ quand la page défile ou que la fenêtre change de taille
+  useEffect(() => {
+    if (!isOpen) return;
+    window.addEventListener('scroll', placerMenu, true);
+    window.addEventListener('resize', placerMenu);
+    return () => {
+      window.removeEventListener('scroll', placerMenu, true);
+      window.removeEventListener('resize', placerMenu);
+    };
+  }, [isOpen, placerMenu]);
 
   useEffect(() => {
     if (isOpen) {
@@ -71,7 +100,7 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({
   }, [isOpen]);
 
   const filtered = options.filter(opt => {
-    if (!opt || !opt.id) return false;
+    if (!opt || opt.id == null) return false;
     const q = search.toLowerCase();
     const lbl = (opt.label ?? '').toLowerCase();
     const code = (opt.code ?? '').toLowerCase();
@@ -129,6 +158,7 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({
 
       <button
         id={`${fieldId}-trigger`}
+        ref={triggerRef}
         type="button"
         disabled={disabled}
         aria-haspopup="listbox"
@@ -136,14 +166,7 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({
         aria-invalid={!!error}
         onClick={() => {
           if (!disabled) {
-            if (!isOpen && containerRef.current) {
-              const rect = containerRef.current.getBoundingClientRect();
-              setDropPos({
-                top:   rect.bottom + window.scrollY + 4,
-                left:  rect.left   + window.scrollX,
-                width: rect.width,
-              });
-            }
+            if (!isOpen) placerMenu();
             setIsOpen(v => !v);
           }
         }}
@@ -210,11 +233,12 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({
         </svg>
       </button>
 
-      {/* Dropdown en position:fixed — passe au-dessus de tous les parents */}
-      {isOpen && (
-        <div style={{
+      {/* Dropdown en position:fixed, rendu dans <body> — passe au-dessus de tous les parents */}
+      {isOpen && typeof document !== 'undefined' && createPortal(
+        <div ref={dropRef} style={{
           position:     'fixed',
           top:          dropPos.top,
+          bottom:       dropPos.bottom,
           left:         dropPos.left,
           width:        dropPos.width,
           background:   'var(--clr-white)',
@@ -239,7 +263,7 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({
               type="text"
               value={search}
               onChange={e => setSearch(e.target.value)}
-              placeholder="Rechercher\u2026"
+              placeholder="Rechercher…"
               style={{
                 width:        '100%',
                 height:       34,
@@ -262,7 +286,7 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({
           >
             {filtered.length === 0 ? (
               <li style={{ padding: '10px 14px', fontSize: '.82rem', color: 'var(--clr-gray-400)', textAlign: 'center' }}>
-                Aucun r\u00e9sultat pour \u00ab\u00a0{search}\u00a0\u00bb
+                {search ? <>Aucun résultat pour « {search} »</> : 'Aucun élément disponible'}
               </li>
             ) : (
               filtered.map(opt => {
@@ -338,11 +362,12 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({
                 onMouseEnter={e => (e.currentTarget.style.color = 'var(--clr-danger)')}
                 onMouseLeave={e => (e.currentTarget.style.color = 'var(--clr-gray-400)')}
               >
-                Tout d\u00e9s\u00e9lectionner
+                Tout désélectionner
               </button>
             </div>
           )}
-        </div>
+        </div>,
+        document.body,
       )}
 
       {error && (

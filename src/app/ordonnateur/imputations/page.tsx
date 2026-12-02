@@ -18,6 +18,7 @@
 //     fonctions loadImputations/deleteImputation par des fetch().
 // ============================================================
 
+import { BandeauFactice } from '@/components/gbe/Factice';
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -152,7 +153,7 @@ export default function ImputationsPage() {
     const ctx = getUserContext();
     if (!ctx) { router.replace(APP_ROUTES.LOGIN); return; }
 
-    const aff = ctx.affectations?.find(a => a.actif) ?? ctx.affectations?.[0];
+    const aff = ctx.mandats?.find(a => a.actif) ?? ctx.mandats?.[0];
     const role = aff?.roleSysteme ?? '';
     if (!role.startsWith('ORDONNATEUR')) {
       router.replace(APP_ROUTES.DASHBOARD);
@@ -376,6 +377,7 @@ export default function ImputationsPage() {
       </div>
 
         <main style={{ flex: 1, padding: '28px 32px 60px', overflowY: 'auto' }}>
+          <BandeauFactice>les imputations, les programmes et la nomenclature de cette page ne viennent pas du back-end. Elles sont enregistrées uniquement dans ce navigateur.</BandeauFactice>
 
           {/* ── Filtres par statut ── */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 24, flexWrap: 'wrap' }}>

@@ -13,6 +13,7 @@
 //   5. Redirection vers /register/qrcode pour afficher le QR code
 // ============================================================
 
+import { BandeauFactice } from '@/components/gbe/Factice';
 import React, { useState } from 'react';
 import Link          from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -200,6 +201,7 @@ export default function RegisterPage() {
       title="Créer un compte"
       subtitle="Renseignez vos informations pour accéder à la plateforme GBE"
     >
+      <BandeauFactice titre="Inscription indisponible">la route d&apos;inscription n&apos;existe pas dans le back-end. Les comptes sont créés par l&apos;administrateur.</BandeauFactice>
       {/* Erreur API */}
       {apiError && (
         <div className="alert alert--error" role="alert">

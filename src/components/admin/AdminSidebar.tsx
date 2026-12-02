@@ -19,7 +19,15 @@ const IconUsers   = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="
 const IconBadge   = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><line x1="15" y1="8" x2="17" y2="8"/><line x1="15" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="17" y2="16"/></svg>;
 const IconLogout  = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>;
 
-export type AdminSection = 'users' | 'agents' | null;
+const IconTruck   = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16,8 20,8 23,11 23,16 16,16"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>;
+const IconBook    = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>;
+
+const IconTree    = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="10" width="7" height="5" rx="1"/><rect x="14" y="17" width="7" height="5" rx="1"/><path d="M6.5 8v11.5H14M6.5 12.5H14"/></svg>;
+
+const IconTag     = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>;
+const IconLayers  = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="12,2 2,7 12,12 22,7"/><polyline points="2,17 12,22 22,17"/><polyline points="2,12 12,17 22,12"/></svg>;
+
+export type AdminSection = 'users' | 'agents' | 'fournisseurs' | 'referentiel' | 'arborescence' | 'types-depense' | 'classes' | null;
 
 interface Props {
   /** Section active dans la sidebar (pour highlight). */
@@ -49,6 +57,41 @@ export default function AdminSidebar({ active = null, adminName, usersCount, age
       href:   APP_ROUTES.ADMIN_AGENTS,
       icon:   <IconBadge />,
       count:  agentsCount,
+    },
+    {
+      key:    'fournisseurs' as const,
+      label:  'Fournisseurs',
+      href:   APP_ROUTES.ADMIN_FOURNISSEURS,
+      icon:   <IconTruck />,
+      count:  undefined as number | undefined,
+    },
+    {
+      key:    'referentiel' as const,
+      label:  'Matières & taxes',
+      href:   APP_ROUTES.ADMIN_REFERENTIEL,
+      icon:   <IconBook />,
+      count:  undefined as number | undefined,
+    },
+    {
+      key:    'arborescence' as const,
+      label:  'Arborescence budgétaire',
+      href:   APP_ROUTES.ADMIN_ARBORESCENCE,
+      icon:   <IconTree />,
+      count:  undefined as number | undefined,
+    },
+    {
+      key:    'types-depense' as const,
+      label:  'Types de dépense',
+      href:   APP_ROUTES.ADMIN_TYPES_DEPENSE,
+      icon:   <IconTag />,
+      count:  undefined as number | undefined,
+    },
+    {
+      key:    'classes' as const,
+      label:  'Classif. fonctionnelle',
+      href:   APP_ROUTES.ADMIN_CLASSES,
+      icon:   <IconLayers />,
+      count:  undefined as number | undefined,
     },
   ];
 

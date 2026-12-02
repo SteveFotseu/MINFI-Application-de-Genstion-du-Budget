@@ -1,0 +1,4 @@
+# Copie du back-end Java (Spring Boot) : déployée sur Render, pas sur Vercel.
+# Le « / » initial limite l'exclusion au dossier api/ de la RACINE.
+# Sans lui, src/app/api/ (le proxy vers le back-end) serait aussi exclu.
+/api/

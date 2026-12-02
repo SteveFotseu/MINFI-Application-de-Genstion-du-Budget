@@ -7,6 +7,7 @@
 //            Formulaire pré-rempli. Bouton brouillon sans restriction.
 // ============================================================
 
+import { BandeauFactice } from '@/components/gbe/Factice';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -120,7 +121,7 @@ export default function ModifierImputationPage() {
   useEffect(() => {
     if (!getAccessToken()) { router.replace(APP_ROUTES.LOGIN); return; }
     const ctx  = getUserContext();
-    const aff  = ctx?.affectations?.find(a => a.actif) ?? ctx?.affectations?.[0];
+    const aff  = ctx?.mandats?.find(a => a.actif) ?? ctx?.mandats?.[0];
     if (!aff?.roleSysteme?.startsWith('ORDONNATEUR')) { router.replace(APP_ROUTES.DASHBOARD); return; }
     const annee = new Date().getFullYear();
     setCodeExercice(String(47 + (annee - 2013)));
@@ -419,6 +420,7 @@ export default function ModifierImputationPage() {
         </div>
 
         <main style={{ flex: 1, padding: '28px 32px 120px', overflowY: 'auto' }}>
+          <BandeauFactice>les imputations, les programmes et la nomenclature de cette page ne viennent pas du back-end. Elles sont enregistrées uniquement dans ce navigateur.</BandeauFactice>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: 24, alignItems: 'start' }}>
 
             {/* FORMULAIRE */}

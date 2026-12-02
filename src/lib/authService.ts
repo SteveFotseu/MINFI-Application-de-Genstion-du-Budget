@@ -59,9 +59,19 @@ export function getAccessToken(): string | null {
   if (typeof window !== 'undefined') return localStorage.getItem('gbe_access_token');
   return null;
 }
+// ── Jeton de rafraîchissement (renouvellement silencieux de la session) ──
+export function saveRefreshToken(token?: string | null): void {
+  if (typeof window !== 'undefined' && token) localStorage.setItem('gbe_refresh_token', token);
+}
+export function getRefreshToken(): string | null {
+  if (typeof window !== 'undefined') return localStorage.getItem('gbe_refresh_token');
+  return null;
+}
+
 export function clearTokens(): void {
   if (typeof window !== 'undefined') {
     localStorage.removeItem('gbe_access_token');
+    localStorage.removeItem('gbe_refresh_token');
     localStorage.removeItem('gbe_user_context');
     sessionStorage.removeItem('gbe_email_2fa');
     sessionStorage.removeItem('gbe_mfa_token');

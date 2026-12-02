@@ -22,9 +22,10 @@ import { useRouter } from 'next/navigation';
 import AuthLayout    from '@/components/auth/AuthLayout';
 import Input         from '@/components/ui/Input';
 import Button        from '@/components/ui/Button';
-import { saveAccessToken } from '@/lib/authService';
+import { saveAccessToken, saveRefreshToken, saveUserContext } from '@/lib/authService';
 import { FormErrors }      from '@/types/auth';
-import { APP_ROUTES }      from '@/constants/auth';
+import { messageDuCode } from '@/lib/api';
+import { APP_ROUTES, ROLE_ROUTES } from '@/constants/auth';
 
 // ── Icônes SVG inline ───────────────────────────────────────
 const IconMail = () => (
@@ -121,7 +122,7 @@ export default function LoginPage() {
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.message || 'Identifiants incorrects. Veuillez réessayer.');
+        throw new Error(messageDuCode(data.code) || messageDuCode(data.message) || data.message || 'Identifiants incorrects. Veuillez réessayer.');
       }
 
       // ✅ CAS 1 : Première connexion (firstLogin: true)
@@ -148,7 +149,16 @@ export default function LoginPage() {
       // ✅ CAS 3 : Connexion directe sans 2FA (accessToken retourné directement)
       if (data.accessToken) {
         saveAccessToken(data.accessToken);
-        router.push(APP_ROUTES.DASHBOARD);
+        saveRefreshToken(data.refreshToken);
+        // Contexte utilisateur (rôle + mandats) puis redirection vers l'espace du rôle
+        const uc = data.userContext;
+        if (uc) {
+          saveUserContext({
+            id: uc.userId, firstName: uc.firstName, lastName: uc.lastName,
+            email: uc.email, role: uc.role, mandats: uc.mandats ?? [],
+          });
+        }
+        router.push(ROLE_ROUTES[uc?.role ?? ''] ?? APP_ROUTES.DASHBOARD);
         return;
       }
 

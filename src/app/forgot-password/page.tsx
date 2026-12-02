@@ -4,6 +4,7 @@
 // FICHIER  : src/app/forgot-password/page.tsx
 // ============================================================
 
+import { BandeauFactice } from '@/components/gbe/Factice';
 import React, { useState } from 'react';
 import Link      from 'next/link';
 import AuthLayout from '@/components/auth/AuthLayout';
@@ -48,6 +49,7 @@ export default function ForgotPasswordPage() {
       title="Mot de passe oublié"
       subtitle="Saisissez votre email pour recevoir un lien de réinitialisation"
     >
+      <BandeauFactice titre="Fonction factice">le back-end n&apos;a pas de route de réinitialisation : aucun e-mail n&apos;est envoyé. Contactez l&apos;administrateur.</BandeauFactice>
       {submitted ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20, textAlign: 'center' }}>
           <div style={{ width: 72, height: 72, borderRadius: '50%', background: '#F0FDF4', border: '2px solid #BBF7D0', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '8px auto 0' }}>
@@ -57,12 +59,12 @@ export default function ForgotPasswordPage() {
             </svg>
           </div>
           <div>
-            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', color: 'var(--clr-navy)', marginBottom: 8 }}>Email envoyé !</h3>
+            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', color: 'var(--clr-navy)', marginBottom: 8 }}>Envoi simulé</h3>
             <p style={{ fontSize: '.875rem', color: 'var(--clr-gray-600)', lineHeight: 1.6 }}>
-              Si un compte est associé à <strong style={{ color: 'var(--clr-navy)' }}>{email}</strong>, vous recevrez un lien sous peu.
+              Si un compte est associé à <strong style={{ color: 'var(--clr-navy)' }}>{email}</strong>, un lien serait envoyé ici. Aucun e-mail n&apos;a réellement été envoyé.
             </p>
           </div>
-          <div className="alert alert--info"><IconInfo />Vérifiez vos dossiers spam.</div>
+          <div className="alert alert--info"><IconInfo />Contactez l&apos;administrateur pour réinitialiser votre mot de passe.</div>
           <Link href={APP_ROUTES.LOGIN}><Button variant="ghost" fullWidth>Retour à la connexion</Button></Link>
         </div>
       ) : (
