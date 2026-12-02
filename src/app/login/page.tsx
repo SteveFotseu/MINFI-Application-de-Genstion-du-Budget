@@ -25,7 +25,7 @@ import Button        from '@/components/ui/Button';
 import { saveAccessToken, saveRefreshToken, saveUserContext } from '@/lib/authService';
 import { FormErrors }      from '@/types/auth';
 import { messageDuCode } from '@/lib/api';
-import { APP_ROUTES, ROLE_ROUTES } from '@/constants/auth';
+import { APP_ROUTES, ROLE_ROUTES, AUTH_ENDPOINTS } from '@/constants/auth';
 
 // ── Icônes SVG inline ───────────────────────────────────────
 const IconMail = () => (
@@ -113,7 +113,7 @@ export default function LoginPage() {
     setApiError('');
 
     try {
-      const res = await fetch('https://gbe-8clf.onrender.com/api/v1/auth/login', {
+      const res = await fetch(AUTH_ENDPOINTS.LOGIN, {
         method:  'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body:    JSON.stringify({ email, password }),

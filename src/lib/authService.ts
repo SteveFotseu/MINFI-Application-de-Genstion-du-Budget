@@ -47,7 +47,7 @@ export async function verifyTwoFactor(payload: VerifyPayload): Promise<VerifyRes
 }
 export async function forgotPassword(payload: ForgotPasswordPayload): Promise<GenericResponse> {
   return postJson<ForgotPasswordPayload, GenericResponse>(
-    'https://gbe-8clf.onrender.com/api/v1/auth/forgot-password', payload
+    AUTH_ENDPOINTS.FORGOT_PASSWORD, payload
   );
 }
 

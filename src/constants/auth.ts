@@ -5,12 +5,17 @@
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ?? 'https://gbe-8clf.onrender.com';
 
-// ── Auth — appels DIRECTS ────────────────────────────────────
+// ── Auth — via proxy ─────────────────────────────────────────
+// Le navigateur n'appelle JAMAIS le back-end directement : un appel
+// direct est soumis au CORS, qui n'autorise que certaines adresses
+// (localhost:3000…). Sur Vercel, cela donnait « Failed to fetch ».
+// Le proxy /api/proxy appelle le back-end de serveur à serveur.
 export const AUTH_ENDPOINTS = {
-  REGISTER:  `${API_BASE_URL}/api/v1/auth/register`,
-  LOGIN:     `${API_BASE_URL}/api/v1/auth/login`,
-  SETUP_MFA: `${API_BASE_URL}/api/v1/auth/setup-mfa`,
-  VERIFY_2FA:`${API_BASE_URL}/api/v1/auth/verify`,
+  REGISTER:        '/api/proxy/auth/register',
+  LOGIN:           '/api/proxy/auth/login',
+  SETUP_MFA:       '/api/proxy/auth/setup-mfa',
+  VERIFY_2FA:      '/api/proxy/auth/verify',
+  FORGOT_PASSWORD: '/api/proxy/auth/forgot-password',
 } as const;
 
 // ── Admin — via proxy ────────────────────────────────────────

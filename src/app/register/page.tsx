@@ -20,7 +20,7 @@ import { useRouter } from 'next/navigation';
 import AuthLayout    from '@/components/auth/AuthLayout';
 import Input         from '@/components/ui/Input';
 import Button        from '@/components/ui/Button';
-import { APP_ROUTES } from '@/constants/auth';
+import { APP_ROUTES, AUTH_ENDPOINTS } from '@/constants/auth';
 import { RegisterPayload, FormErrors } from '@/types/auth';
 
 // ── Icônes SVG inline ───────────────────────────────────────
@@ -160,7 +160,7 @@ export default function RegisterPage() {
 
     try {
       // Appel API POST /api/v1/auth/register
-      const res = await fetch('https://gbe-8clf.onrender.com/api/v1/auth/register', {
+      const res = await fetch(AUTH_ENDPOINTS.REGISTER, {
         method:  'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body:    JSON.stringify(values),
